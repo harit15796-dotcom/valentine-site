@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Valentine</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      margin-top: 100px;
+      background: #ffe6f2;
+    }
+
+    h1 {
+      color: #ff2e88;
+      font-size: 32px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    button {
+      padding: 14px 26px;
+      font-size: 18px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      margin: 15px;
+    }
+
+    #yesBtn {
+      background: #ff2e88;
+      color: white;
+    }
+
+    #noBtn {
+      background: #cccccc;
+      position: absolute;
+    }
+
+    img {
+      width: 150px;
+      margin: 10px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Will you be my Valentine? 💕</h1>
+
+<button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+<button id="noBtn" onmouseover="moveNo()">No</button>
+
+<script>
+function yesClicked() {
+  document.body.innerHTML = `
+    <h1>🎉 Good Choice Mishtu Baby 😘</h1>
+    <p>You just unlocked unlimited hugs, kisses & cuddles 💞</p>
+    <p>Now you're stuck with me forever ♾️</p>
+    <button onclick="alert('No option available 😌')">
+      Actually… No 😈
+    </button>
+  `;
+}
+
+function moveNo() {
+  var btn = document.getElementById("noBtn");
+
+  var x = Math.random() * (window.innerWidth - 100);
+  var y = Math.random() * (window.innerHeight - 100);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
